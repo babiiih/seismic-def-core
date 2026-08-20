@@ -1,0 +1,116 @@
+/* Seismic Golem — interface styles
+   Palette sampled directly from the Seismic mark. */
+
+:root{
+  --void:#120E12;
+  --stone:#593D49;
+  --mid:#6D5660;
+  --light:#745F68;
+  --seam:#E8E3E5;
+  --breach:#D9873F;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+html,body{
+  margin:0;height:100%;overflow:hidden;background:var(--void);color:var(--seam);
+  font-family:'Archivo',system-ui,-apple-system,sans-serif;user-select:none;touch-action:none;
+}
+
+canvas{display:block}
+
+#hud{position:fixed;inset:0;pointer-events:none}
+
+/* ---- panels ---- */
+.panel{
+  position:absolute;padding:10px 14px;background:rgba(18,14,18,.55);
+  border:1px solid rgba(232,227,229,.14);backdrop-filter:blur(6px);
+}
+.lbl{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(232,227,229,.5)}
+.val{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:22px;line-height:1.15}
+
+#stats{top:14px;left:14px;display:flex;gap:20px;align-items:center}
+.mark-mini{width:28px;height:28px}
+
+#integrity{top:14px;left:50%;transform:translateX(-50%);width:min(340px,58vw);text-align:center}
+#bar{height:5px;margin-top:8px;background:rgba(232,227,229,.13);overflow:hidden}
+#barFill{height:100%;width:100%;background:var(--seam);transition:width .18s linear}
+#barFill.low{background:var(--breach)}
+
+#combo{
+  position:absolute;top:34%;left:50%;transform:translateX(-50%);font-size:30px;font-weight:800;
+  letter-spacing:.1em;opacity:0;color:var(--seam);text-shadow:0 0 24px rgba(217,135,63,.6);white-space:nowrap;
+}
+
+#flash{position:absolute;inset:0;background:var(--breach);opacity:0;mix-blend-mode:screen}
+
+#cdRing{
+  position:absolute;left:14px;bottom:14px;font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.14em;color:rgba(232,227,229,.55);
+}
+
+/* ---- touch controls ---- */
+#slamBtn,#dashBtn{
+  position:absolute;border-radius:50%;pointer-events:auto;display:none;
+  align-items:center;justify-content:center;font-family:'Archivo',sans-serif;color:var(--seam);
+}
+#slamBtn{
+  right:22px;bottom:34px;width:104px;height:104px;font-size:11px;letter-spacing:.18em;
+  border:1px solid rgba(232,227,229,.28);background:rgba(89,61,73,.5);backdrop-filter:blur(4px);
+}
+#dashBtn{
+  right:140px;bottom:52px;width:72px;height:72px;font-size:10px;letter-spacing:.16em;
+  border:1px solid rgba(232,227,229,.2);background:rgba(18,14,18,.5);color:rgba(232,227,229,.75);
+}
+#slamBtn.cool{opacity:.35}
+#dashBtn.cool{opacity:.3}
+
+#stick{
+  position:absolute;width:120px;height:120px;border-radius:50%;
+  border:1px solid rgba(232,227,229,.2);display:none;pointer-events:none;
+}
+#stickNub{
+  position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+  background:rgba(116,95,104,.65);border:1px solid rgba(232,227,229,.35);
+}
+
+/* ---- full screens ---- */
+.screen{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;background:radial-gradient(120% 90% at 50% 40%,rgba(89,61,73,.5),rgba(18,14,18,.95));
+  pointer-events:auto;text-align:center;padding:24px;
+}
+.screen.hidden{display:none}
+
+.mark{width:clamp(84px,17vw,124px);height:auto;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6))}
+
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.4em;
+  color:rgba(232,227,229,.55);text-transform:uppercase;
+}
+
+h1{margin:0;font-size:clamp(36px,8.5vw,80px);font-weight:800;letter-spacing:.02em;line-height:.92}
+h1 span{display:block;color:var(--light)}
+
+.sub{max-width:470px;font-size:14px;line-height:1.6;color:rgba(232,227,229,.72);margin:0}
+
+.keys{font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(232,227,229,.55);line-height:2}
+.keys b{color:var(--seam);font-weight:700}
+
+.final{
+  font-family:'JetBrains Mono',monospace;font-size:15px;color:rgba(232,227,229,.75);
+  letter-spacing:.08em;margin:0;
+}
+.final b{color:var(--seam);font-size:34px;display:block;margin-top:6px}
+
+button.cta{
+  pointer-events:auto;margin-top:6px;padding:14px 34px;font-family:'Archivo',sans-serif;font-weight:800;
+  font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--void);background:var(--seam);
+  border:0;cursor:pointer;transition:transform .12s ease,background .12s ease;
+}
+button.cta:hover{transform:translateY(-2px);background:#fff}
+button.cta:focus-visible{outline:2px solid var(--breach);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  button.cta{transition:none}
+}

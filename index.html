@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Seismic Golem — Guard the Encrypted Core</title>
+<link rel="icon" href="assets/seismic-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="hud">
+  <div class="panel" id="stats">
+    <canvas class="mark-mini" data-mark width="52" height="52" aria-label="Seismic"></canvas>
+    <div><div class="lbl">Wave</div><div class="val" id="wave">1</div></div>
+    <div><div class="lbl">Score</div><div class="val" id="score">0</div></div>
+  </div>
+
+  <div class="panel" id="integrity">
+    <div class="lbl">Core integrity</div>
+    <div class="val" id="intVal">100%</div>
+    <div id="bar"><div id="barFill"></div></div>
+  </div>
+
+  <div id="combo"></div>
+  <div id="cdRing">SLAM READY</div>
+  <div id="flash"></div>
+
+  <div id="stick"><div id="stickNub"></div></div>
+  <button id="slamBtn">SLAM</button>
+  <button id="dashBtn">DASH</button>
+
+  <div class="screen" id="start">
+    <canvas class="mark" data-mark width="256" height="256" aria-label="Seismic"></canvas>
+    <div class="eyebrow">Seismic · privacy enabled blockchain</div>
+    <h1>SEISMIC<span>GOLEM</span></h1>
+    <p class="sub">Kamu adalah golem yang tubuhnya adalah mark Seismic. Probe oranye datang membongkar
+      <b>Encrypted Core</b> di tengah arena. Hancurkan mereka sebelum menyentuh core.</p>
+    <div class="keys">
+      <b>WASD / panah</b> — gerak &nbsp;·&nbsp; <b>Spasi</b> — seismic slam<br>
+      <b>Shift</b> — dash &nbsp;·&nbsp; <b>drag mouse</b> — putar kamera<br>
+      Di HP: geser layar kiri untuk gerak, tombol kanan untuk slam
+    </div>
+    <button class="cta" id="startBtn">Mulai jaga</button>
+  </div>
+
+  <div class="screen hidden" id="over">
+    <canvas class="mark" data-mark width="256" height="256" aria-label="Seismic"></canvas>
+    <div class="eyebrow">Core breached</div>
+    <h1>DATA<span>BOCOR</span></h1>
+    <p class="final">Skor akhir<b id="finalScore">0</b></p>
+    <p class="final" id="finalWave">Bertahan sampai wave 1</p>
+    <button class="cta" id="againBtn">Main lagi</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/mark.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/input.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
